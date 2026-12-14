@@ -2,7 +2,6 @@
   "name": "PrimebAll",
   "vendorId": "0xFEED",
   "productId": "0xB047",
-  "lighting": "none",
   "matrix": {
     "rows": 8,
     "cols": 7
@@ -493,9 +492,30 @@
       "shortName": "CPI+"
     },
     {
-      "name": "Hold scroll",
-      "title": "Hold to use the ball for scrolling",
-      "shortName": "Scroll"
+      "name": "Scroll Hold",
+      "title": "Hold for axis-locked trackball scroll; release for pointer movement",
+      "shortName": "SC Hold"
+    },
+    {
+      "name": "Auto mouse toggle",
+      "title": "Enable or disable automatic mouse layer 9",
+      "shortName": "AM Toggle"
+    },
+    {
+      "name": "Scroll amount down",
+      "title": "Decrease scroll amount: increase counts per wheel step (max 64)",
+      "shortName": "SCR-"
+    },
+    {
+      "name": "Scroll amount up",
+      "title": "Increase scroll amount: decrease counts per wheel step (min 1)",
+      "shortName": "SCR+"
     }
+  ],
+  "menus": [
+    "qmk_rgb_matrix"
+  ],
+  "keycodes": [
+    "qmk_rgb_matrix_keycodes"
   ]
 }

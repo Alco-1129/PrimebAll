@@ -8,7 +8,7 @@
   "usb": {
     "vid": "0xFEED",
     "pid": "0xB047",
-    "device_version": "4.1.0",
+    "device_version": "4.1.1",
     "max_power": 500
   },
   "split": {

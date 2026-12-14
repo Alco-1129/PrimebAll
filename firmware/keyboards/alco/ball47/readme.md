@@ -1,17 +1,23 @@
-# PrimebAll v4.1 ファームウェアソース
+# PrimebAll v4.1 r2 firmware / Remap
 
-RP2040-Zeroを無加工・表面直付け、モジュールのUSB-Cを使用する構成用です。
-USBは左右どちらか片側だけへ接続してください。両側同時USBは禁止です。
-TRRSの抜き差しは両側USBを外して行います。旧版と混用しないでください。
+発注済みv4.1 r1基板と無加工RP2040-Zero構成用。USBは片側のみ、両側同時接続は禁止。
+TRRSを抜き差しする前に両側のUSBを外します。
 
-ソースZIPのkeyboards/alco/ball47をQMKへコピーし、同じ版を左右へ使用します。
-基準QMKコミット: 80973aa0b5413e9a5bbbf9293507f39e870f9aa3
-通常版: qmk compile -kb alco/ball47 -km default
-Remap版: qmk compile -kb alco/ball47 -km via
+初期レイヤー0: 左親指は英字(KC_LNG2)、Space、かな(KC_LNG1)。右親指はEnter、Backspace。
+英字/かなはOSの日本語入力設定に依存します。Windows等ではRemapで無変換/変換などへ変更してください。
+右追加下段の無刻印キーを押している間がレイヤー1、その間に左かなキーを押すとレイヤー2です。
+レイヤー2にLEDのON/OFF、前後パターン、色相、彩度、明るさ、速度、CPI、SC Hold、スクロール量、オートマウスのキーを用意。
+レイヤー0〜9の10枚、USB接続側ごとの保存領域。既存EEPROMの配列は更新で上書きされません。
+更新前に左右それぞれRemapでバックアップ。新しい初期配列を使う場合だけ各側のキーマップを初期化します。
 
-最大10レイヤー(0〜9)、USB接続側ごとの保存領域です。Remap用定義JSONはソース内です。
-SC Holdを押している間、閾値で縦/横を判定してスクロールし、斜め出力を抑制します。
-CPI-/CPI+、SCR-/SCR+、AM Toggleを割当できます。
-左OLEDは現在レイヤー、右OLEDはボール移動・オートマウス・スクロール状態・押下キー表示です。
-ソースをそのまま収録しており、この掲載作業では再ビルド・実機試験を行っていません。
-旧v3.1のUF2をこの構成用の完成バイナリとして使用しないでください。
+Remapにはremap-definition.jsonを登録します。RGBLightの通信コマンドをRGB Matrixへ橋渡しするため、
+全50パターンの選択・色・明るさ・保存が使えます。VIA用には別のvia-definition.jsonを使用します。
+LEDは左25/右22の全47灯。出力合計128チャンネル単位/灯の上限は全モードとユーザー表示の後に適用します。
+設定を最大にしても電源予算は拡大しません。電源異常、USB未構成、左右通信の失効時は消灯します。
+実際の光量・消費電流・USB復帰・LED色順・通信・47キーの物理的動作は実機未確認です。
+
+QMK基準コミット: 80973aa0b5413e9a5bbbf9293507f39e870f9aa3
+keyboards/alco/ball47を同じQMKツリーへコピーします。
+qmk compile -kb alco/ball47 -km default
+qmk compile -kb alco/ball47 -km via
+左右は同じ種類のUF2を使用。Remapにはvia版を使用します。

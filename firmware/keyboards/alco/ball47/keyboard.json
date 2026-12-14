@@ -1,0 +1,464 @@
+{
+  "keyboard_name": "PrimebAll",
+  "manufacturer": "Alco-1129",
+  "maintainer": "Alco-1129",
+  "processor": "RP2040",
+  "bootloader": "rp2040",
+  "diode_direction": "COL2ROW",
+  "usb": {
+    "vid": "0xFEED",
+    "pid": "0xB047",
+    "device_version": "4.1.0",
+    "max_power": 500
+  },
+  "split": {
+    "enabled": true
+  },
+  "features": {
+    "bootmagic": true,
+    "extrakey": true,
+    "mousekey": true,
+    "nkro": true
+  },
+  "layouts": {
+    "LAYOUT": {
+      "layout": [
+        {
+          "label": "L_main_c1r1",
+          "matrix": [
+            0,
+            0
+          ],
+          "x": 0.8924,
+          "y": 1.8373
+        },
+        {
+          "label": "L_main_c1r2",
+          "matrix": [
+            0,
+            1
+          ],
+          "x": 0.8924,
+          "y": 2.8373
+        },
+        {
+          "label": "L_main_c1r3",
+          "matrix": [
+            0,
+            2
+          ],
+          "x": 0.8924,
+          "y": 3.8373
+        },
+        {
+          "label": "L_main_c2r1",
+          "matrix": [
+            0,
+            3
+          ],
+          "x": 1.8924,
+          "y": 1.5223
+        },
+        {
+          "label": "L_main_c2r2",
+          "matrix": [
+            0,
+            4
+          ],
+          "x": 1.8924,
+          "y": 2.5223
+        },
+        {
+          "label": "L_main_c2r3",
+          "matrix": [
+            0,
+            5
+          ],
+          "x": 1.8924,
+          "y": 3.5223
+        },
+        {
+          "label": "L_main_c3r1",
+          "matrix": [
+            0,
+            6
+          ],
+          "x": 2.8924,
+          "y": 0.9449
+        },
+        {
+          "label": "L_main_c3r2",
+          "matrix": [
+            1,
+            0
+          ],
+          "x": 2.8924,
+          "y": 1.9449
+        },
+        {
+          "label": "L_main_c3r3",
+          "matrix": [
+            1,
+            1
+          ],
+          "x": 2.8924,
+          "y": 2.9449
+        },
+        {
+          "label": "L_main_c4r1",
+          "matrix": [
+            1,
+            2
+          ],
+          "x": 3.8924,
+          "y": 0.7874
+        },
+        {
+          "label": "L_main_c4r2",
+          "matrix": [
+            1,
+            3
+          ],
+          "x": 3.8924,
+          "y": 1.7874
+        },
+        {
+          "label": "L_main_c4r3",
+          "matrix": [
+            1,
+            4
+          ],
+          "x": 3.8924,
+          "y": 2.7874
+        },
+        {
+          "label": "L_main_c5r1",
+          "matrix": [
+            1,
+            5
+          ],
+          "x": 4.8924,
+          "y": 1.2073
+        },
+        {
+          "label": "L_main_c5r2",
+          "matrix": [
+            1,
+            6
+          ],
+          "x": 4.8924,
+          "y": 2.2073
+        },
+        {
+          "label": "L_main_c5r3",
+          "matrix": [
+            2,
+            0
+          ],
+          "x": 4.8924,
+          "y": 3.2073
+        },
+        {
+          "label": "L_main_c6r1",
+          "matrix": [
+            2,
+            1
+          ],
+          "x": 5.8924,
+          "y": 1.4698
+        },
+        {
+          "label": "L_main_c6r2",
+          "matrix": [
+            2,
+            2
+          ],
+          "x": 5.8924,
+          "y": 2.4698
+        },
+        {
+          "label": "L_main_c6r3",
+          "matrix": [
+            2,
+            3
+          ],
+          "x": 5.8924,
+          "y": 3.4698
+        },
+        {
+          "label": "L_lower_1",
+          "matrix": [
+            2,
+            4
+          ],
+          "x": 2.8924,
+          "y": 3.9449
+        },
+        {
+          "label": "L_lower_2",
+          "matrix": [
+            2,
+            5
+          ],
+          "x": 3.8924,
+          "y": 3.7874
+        },
+        {
+          "label": "L_added_1",
+          "matrix": [
+            2,
+            6
+          ],
+          "x": 0.8924,
+          "y": 4.8373
+        },
+        {
+          "label": "L_added_2",
+          "matrix": [
+            3,
+            0
+          ],
+          "x": 1.8924,
+          "y": 4.5223
+        },
+        {
+          "label": "L_thumb_1",
+          "matrix": [
+            3,
+            1
+          ],
+          "x": 4.8556,
+          "y": 4.4094
+        },
+        {
+          "label": "L_thumb_2",
+          "matrix": [
+            3,
+            2
+          ],
+          "x": 5.853,
+          "y": 4.5669,
+          "r": 10,
+          "rx": 6.353,
+          "ry": 5.0669
+        },
+        {
+          "label": "L_thumb_3",
+          "matrix": [
+            3,
+            3
+          ],
+          "x": 6.8766,
+          "y": 4.8294,
+          "r": 20,
+          "rx": 7.3766,
+          "ry": 5.3294
+        },
+        {
+          "label": "R_main_c1r1",
+          "matrix": [
+            4,
+            0
+          ],
+          "x": 12.8609,
+          "y": 1.4698
+        },
+        {
+          "label": "R_main_c1r2",
+          "matrix": [
+            4,
+            1
+          ],
+          "x": 12.8609,
+          "y": 2.4698
+        },
+        {
+          "label": "R_main_c1r3",
+          "matrix": [
+            4,
+            2
+          ],
+          "x": 12.8609,
+          "y": 3.4698
+        },
+        {
+          "label": "R_main_c2r1",
+          "matrix": [
+            4,
+            3
+          ],
+          "x": 13.8609,
+          "y": 1.2073
+        },
+        {
+          "label": "R_main_c2r2",
+          "matrix": [
+            4,
+            4
+          ],
+          "x": 13.8609,
+          "y": 2.2073
+        },
+        {
+          "label": "R_main_c2r3",
+          "matrix": [
+            4,
+            5
+          ],
+          "x": 13.8609,
+          "y": 3.2073
+        },
+        {
+          "label": "R_main_c3r1",
+          "matrix": [
+            4,
+            6
+          ],
+          "x": 14.8609,
+          "y": 0.7874
+        },
+        {
+          "label": "R_main_c3r2",
+          "matrix": [
+            5,
+            0
+          ],
+          "x": 14.8609,
+          "y": 1.7874
+        },
+        {
+          "label": "R_main_c3r3",
+          "matrix": [
+            5,
+            1
+          ],
+          "x": 14.8609,
+          "y": 2.7874
+        },
+        {
+          "label": "R_main_c4r1",
+          "matrix": [
+            5,
+            2
+          ],
+          "x": 15.8609,
+          "y": 0.9449
+        },
+        {
+          "label": "R_main_c4r2",
+          "matrix": [
+            5,
+            3
+          ],
+          "x": 15.8609,
+          "y": 1.9449
+        },
+        {
+          "label": "R_main_c4r3",
+          "matrix": [
+            5,
+            4
+          ],
+          "x": 15.8609,
+          "y": 2.9449
+        },
+        {
+          "label": "R_main_c5r1",
+          "matrix": [
+            5,
+            5
+          ],
+          "x": 16.8609,
+          "y": 1.5223
+        },
+        {
+          "label": "R_main_c5r2",
+          "matrix": [
+            5,
+            6
+          ],
+          "x": 16.8609,
+          "y": 2.5223
+        },
+        {
+          "label": "R_main_c5r3",
+          "matrix": [
+            6,
+            0
+          ],
+          "x": 16.8609,
+          "y": 3.5223
+        },
+        {
+          "label": "R_main_c6r1",
+          "matrix": [
+            6,
+            1
+          ],
+          "x": 17.8609,
+          "y": 1.8373
+        },
+        {
+          "label": "R_main_c6r2",
+          "matrix": [
+            6,
+            2
+          ],
+          "x": 17.8609,
+          "y": 2.8373
+        },
+        {
+          "label": "R_main_c6r3",
+          "matrix": [
+            6,
+            3
+          ],
+          "x": 17.8609,
+          "y": 3.8373
+        },
+        {
+          "label": "R_lower_1",
+          "matrix": [
+            6,
+            4
+          ],
+          "x": 16.8609,
+          "y": 4.5223
+        },
+        {
+          "label": "R_added_1",
+          "matrix": [
+            6,
+            5
+          ],
+          "x": 17.8609,
+          "y": 4.8373
+        },
+        {
+          "label": "R_thumb_1",
+          "matrix": [
+            6,
+            6
+          ],
+          "x": 12.0735,
+          "y": 4.7769,
+          "r": -20,
+          "rx": 12.5735,
+          "ry": 5.2769
+        },
+        {
+          "label": "R_thumb_2",
+          "matrix": [
+            7,
+            0
+          ],
+          "x": 13.1759,
+          "y": 4.4619,
+          "r": -10,
+          "rx": 13.6759,
+          "ry": 4.9619
+        }
+      ]
+    }
+  }
+}

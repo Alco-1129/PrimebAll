@@ -3,6 +3,7 @@
 #include "quantum.h"
 #include "via.h"
 void via_custom_value_command_kb(uint8_t *data, uint8_t length) {
+    if (!data || !length) return;
     if (length >= 5 && data[1] == id_qmk_rgblight_channel &&
         (data[0] == id_custom_set_value || data[0] == id_custom_get_value || data[0] == id_custom_save)) {
         // Both standard channels use brightness/effect/speed/color IDs 1..4.

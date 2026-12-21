@@ -1,0 +1,87 @@
+name: PrimebAll firmware validation
+on:
+  push:
+    branches:
+      - fix/via-validation-eeprom-remap-20261221
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: ghcr.io/qmk/qmk_cli
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout PrimebAll
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: primeball
+      - name: Checkout pinned QMK
+        uses: actions/checkout@v4
+        with:
+          repository: qmk/qmk_firmware
+          ref: 80973aa0b5413e9a5bbbf9293507f39e870f9aa3
+          submodules: recursive
+          persist-credentials: false
+          path: qmk
+      - name: Prepare QMK and validate source
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/qmk"
+          cd qmk
+          test "$(git rev-parse HEAD)" = 80973aa0b5413e9a5bbbf9293507f39e870f9aa3
+          mkdir -p keyboards/alco
+          test ! -e keyboards/alco/ball47
+          cp -a ../primeball/firmware/keyboards/alco/ball47 keyboards/alco/
+          git apply --check keyboards/alco/ball47/tools/primeball-via-schema.patch
+          git apply keyboards/alco/ball47/tools/primeball-via-schema.patch
+          python3 keyboards/alco/ball47/tools/test_via_safety.py .
+      - name: Build both RP2040 firmware variants
+        run: |
+          set -euo pipefail
+          cd qmk
+          qmk config user.qmk_home="$PWD"
+          qmk compile -kb alco/ball47 -km default
+          qmk compile -kb alco/ball47 -km via
+          mkdir -p ../output
+          cp alco_ball47_default.uf2 ../output/PrimebAll_default.uf2
+          cp alco_ball47_via.uf2 ../output/PrimebAll_Remap.uf2
+      - name: Validate UF2 container and record SHA-256
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, struct
+          for path in sorted(pathlib.Path("output").glob("*.uf2")):
+              data = path.read_bytes()
+              assert data and len(data) % 512 == 0, path
+              total = len(data) // 512
+              seen = set()
+              for i in range(total):
+                  block = data[i * 512:(i + 1) * 512]
+                  a, b, flags, addr, size, number, count, family = struct.unpack_from("<8I", block)
+                  assert (a, b) == (0x0A324655, 0x9E5D5157), path
+                  assert struct.unpack_from("<I", block, 508)[0] == 0x0AB16F30, path
+                  assert 0 < size <= 476 and count == total and number < total, path
+                  assert number not in seen, path
+                  assert flags & 0x2000 and family == 0xE48BFF56, path
+                  seen.add(number)
+              assert len(seen) == total, path
+              print(f"{path}: {total} valid RP2040 UF2 blocks")
+          assert len(list(pathlib.Path("output").glob("*.uf2"))) == 2
+          PY
+          cd output
+          sha256sum *.uf2 > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrimebAll-validation-UF2
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
